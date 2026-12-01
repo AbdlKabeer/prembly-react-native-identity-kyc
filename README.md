@@ -213,6 +213,7 @@ Not collected: advertising ID, IMEI, MAC address, serial number, contacts, messa
 
 ## Changelog
 
+- **2.0.4:** More device signals for fraud checks. Android: install source, CPU, storage, battery, carrier, wifi, active phone call, signing certificate, and clone-app, secondary-user, auto-clicker and location-spoofer detection. iOS: install source, storage, battery, carrier, wifi, active phone call and the app's Team ID. Each is only sent when the phone can read it. Session requests now carry an `X-Payload-Digest` checksum so the server can tell if the body changed on the way.
 - **2.0.3:** `integrity.hooking_framework_detected` on Android and iOS (Frida, Xposed, LSPosed, Substrate). On iOS a hooked device no longer sets `is_rooted`; it sets this flag instead.
 - **2.0.2:** new `prefill` prop on `PremblyWorkflow`: pass an ID you already have (`nin`, `bvn`, `passport`, `driversLicense` or `votersCard`, exactly one) and the person skips the ID screen. `customer`, `metadata` and `prefill` are now read when the workflow opens, not when the component first renders.
 - **2.0.1:** new `PremblyWorkflow` component: starts one of your workflows with your public key, opens it in your app, and gives it the phone's real device ID and details. Optional `metadata`, `redirectUrl`, `hostedUrl`.
